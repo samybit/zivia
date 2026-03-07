@@ -17,11 +17,17 @@ class QuizInterface:
         self.window.title("Zivia")
         self.window.config(bg=THEME_COLOR, padx=20, pady=20)
 
+        # 1. MAKE WINDOW RESPONSIVE
+        # Give weight to the grid so items stay centered when the window expands
+        self.window.grid_columnconfigure(0, weight=1)
+        self.window.grid_rowconfigure(1, weight=1)
+
         # Score label
         self.score_label = tk.Label(
             text="Score: 0", fg=SCORE_COLOR, bg=THEME_COLOR, font=("Arial", 20, "bold")
         )
-        self.score_label.grid(row=0, column=1)
+        # Anchor to the East (right side) so it stays in the top corner
+        self.score_label.grid(row=0, column=0, sticky="e")
 
         # Canvas to display the question
         self.canvas = tk.Canvas(
@@ -39,14 +45,20 @@ class QuizInterface:
             fill=QUESTION_COLOR,
             font=("Arial", 20, "bold"),
         )
-        self.canvas.grid(row=1, column=0, columnspan=2, pady=50)
+        # Centered automatically in a single column layout
+        self.canvas.grid(row=1, column=0, pady=50)
 
         TRUE_IMAGE_PATH = Path(__file__).parent / "images/true.png"
         FALSE_IMAGE_PATH = Path(__file__).parent / "images/false.png"
 
-        # Buttons for true and false
+        # 2. CREATE A FRAME FOR SYMMETRICAL BUTTONS
+        self.buttons_frame = tk.Frame(self.window, bg=THEME_COLOR)
+        self.buttons_frame.grid(row=2, column=0)
+
+        # True Button (Note: The parent is now self.buttons_frame)
         self.true_image = tk.PhotoImage(file=TRUE_IMAGE_PATH)
         self.true_button = tk.Button(
+            self.buttons_frame,
             image=self.true_image,
             highlightthickness=0,
             bd=0,
@@ -55,10 +67,13 @@ class QuizInterface:
             activebackground=THEME_COLOR,
             command=self.true_pressed,
         )
-        self.true_button.grid(row=2, column=0)
+        # pack() for simple left/right alignment
+        self.true_button.pack(side="left", padx=35)
 
+        # False Button (Note: The parent is now self.buttons_frame)
         self.false_image = tk.PhotoImage(file=FALSE_IMAGE_PATH)
         self.false_button = tk.Button(
+            self.buttons_frame,
             image=self.false_image,
             highlightthickness=0,
             bd=0,
@@ -67,7 +82,7 @@ class QuizInterface:
             activebackground=THEME_COLOR,
             command=self.false_pressed,
         )
-        self.false_button.grid(row=2, column=1)
+        self.false_button.pack(side="right", padx=35)
 
         self.get_next_question()
 

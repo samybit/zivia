@@ -79,6 +79,10 @@ class QuizInterface:
             self.score_label.config(text=f"Score: {self.quiz.score}|10")
             q_text = self.quiz.next_question()
 
+            # Re-enable the buttons for the new question
+            self.true_button.config(state="normal")
+            self.false_button.config(state="normal")
+
             # Dynamically adjust font size based on question length
             if len(q_text) > 110:
                 font_size = 16
@@ -109,6 +113,10 @@ class QuizInterface:
         self.give_feedback(self.quiz.check_answer("False"))
 
     def give_feedback(self, is_right: bool) -> None:
+        # Disable buttons to prevent double-clicking
+        self.true_button.config(state="disabled")
+        self.false_button.config(state="disabled")
+
         if is_right:
             self.canvas.config(bg="#00FF00")
         else:

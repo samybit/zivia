@@ -40,12 +40,12 @@ class QuizInterface:
             highlightbackground=SCORE_COLOR,
         )
         self.question_text = self.canvas.create_text(
-            150,
-            125,
+            165,  # horizontally (330 / 2)
+            125,  # vertically (250 / 2)
             width=310,
             text="Question goes here",
             fill=QUESTION_COLOR,
-            font=("Arial", 20, "bold"),
+            font=("Segoe UI", 20, "bold"),
         )
         # Centered automatically in a single column layout
         self.canvas.grid(row=1, column=0, pady=50)
@@ -117,7 +117,7 @@ class QuizInterface:
             self.canvas.itemconfig(
                 self.question_text,
                 text=q_text,
-                font=("Consolas", font_size, "bold"),
+                font=("Segoe UI", font_size, "bold"),
                 width=300,
             )
 
@@ -127,7 +127,7 @@ class QuizInterface:
             self.canvas.itemconfig(
                 self.question_text,
                 text=final_text,
-                font=("Montserrat", 20, "bold"),
+                font=("Segoe UI", 24, "bold"),
             )
             self.true_button.config(state="disabled")
             self.false_button.config(state="disabled")

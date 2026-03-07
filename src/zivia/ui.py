@@ -19,6 +19,10 @@ class QuizInterface:
         self.window.title("Zivia")
         self.window.config(bg=THEME_COLOR, padx=20, pady=20)
 
+        # Window icon
+        ICON_PATH = Path(__file__).parent / "images/logo.ico"
+        self.window.iconbitmap(ICON_PATH)
+
         # 1. MAKE WINDOW RESPONSIVE
         # Give weight to the grid so items stay centered when the window expands
         self.window.grid_columnconfigure(0, weight=1)

@@ -1,5 +1,5 @@
 import tkinter as tk
-from .quiz_brain import QuizBrain
+from quiz_brain import QuizBrain
 from pathlib import Path
 
 THEME_COLOR = "#B6BAB3"
@@ -19,10 +19,7 @@ class QuizInterface:
 
         # Score label
         self.score_label = tk.Label(
-            text="Score: 0",
-            fg=SCORE_COLOR,
-            bg=THEME_COLOR,
-            font=("Arial", 20, "bold")
+            text="Score: 0", fg=SCORE_COLOR, bg=THEME_COLOR, font=("Arial", 20, "bold")
         )
         self.score_label.grid(row=0, column=1)
 
@@ -32,7 +29,7 @@ class QuizInterface:
             height=250,
             bg="white",
             highlightthickness=4,
-            highlightbackground=SCORE_COLOR
+            highlightbackground=SCORE_COLOR,
         )
         self.question_text = self.canvas.create_text(
             150,
@@ -40,7 +37,7 @@ class QuizInterface:
             width=310,
             text="Question goes here",
             fill=QUESTION_COLOR,
-            font=("Arial", 20, "bold")
+            font=("Arial", 20, "bold"),
         )
         self.canvas.grid(row=1, column=0, columnspan=2, pady=50)
 
@@ -56,7 +53,7 @@ class QuizInterface:
             relief="flat",
             bg=THEME_COLOR,
             activebackground=THEME_COLOR,
-            command=self.true_pressed
+            command=self.true_pressed,
         )
         self.true_button.grid(row=2, column=0)
 
@@ -68,7 +65,7 @@ class QuizInterface:
             relief="flat",
             bg=THEME_COLOR,
             activebackground=THEME_COLOR,
-            command=self.false_pressed
+            command=self.false_pressed,
         )
         self.false_button.grid(row=2, column=1)
 
@@ -81,13 +78,13 @@ class QuizInterface:
         if self.quiz.still_has_questions():
             self.score_label.config(text=f"Score: {self.quiz.score}|10")
             q_text = self.quiz.next_question()
-            
+
             # Dynamically adjust font size based on question length
             if len(q_text) > 110:
                 font_size = 16
             else:
                 font_size = 18
-            
+
             # Update both the text and the font in the same call
             self.canvas.itemconfig(
                 self.question_text,

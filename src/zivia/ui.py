@@ -98,10 +98,12 @@ class QuizInterface:
             )
 
         else:
+            # Display the final score directly on the canvas
+            final_text = f"Quiz Ended.\n\nFinal Score: {self.quiz.score}/{self.quiz.question_number}"
             self.canvas.itemconfig(
                 self.question_text,
-                text="Quiz Ended.",
-                font=("Montserrat", 22, "bold"),
+                text=final_text,
+                font=("Montserrat", 20, "bold"),
             )
             self.true_button.config(state="disabled")
             self.false_button.config(state="disabled")

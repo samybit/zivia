@@ -15,11 +15,9 @@ def main():
 
     # Create a QuizBrain object and a QuizInterface object
     quiz = QuizBrain(question_bank)
-    quiz_ui = QuizInterface(quiz)  # type: ignore
 
-    # End message and display the final score
-    print("You've completed the quiz")
-    print(f"Your final score was: {quiz.score}/{quiz.question_number}")
+    # Instantiate the interface
+    QuizInterface(quiz)  # type: ignore
 
 
 if __name__ == "__main__":

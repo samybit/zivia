@@ -17,8 +17,8 @@ def main():
     quiz = QuizBrain(question_bank)
 
     # Instantiate the interface
-    QuizInterface(quiz)  # type: ignore
-
+    interface = QuizInterface(quiz)  # type: ignore
+    interface.window.mainloop()
 
 if __name__ == "__main__":
     main()

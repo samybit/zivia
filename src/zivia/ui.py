@@ -70,7 +70,6 @@ class QuizInterface:
         self.false_button.grid(row=2, column=1)
 
         self.get_next_question()
-        self.window.mainloop()
 
     def get_next_question(self) -> None:
         self.canvas.config(bg=CANVAS_COLOR)

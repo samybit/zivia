@@ -84,6 +84,14 @@ class QuizInterface:
         )
         self.false_button.pack(side="right", padx=35)
 
+        # KEYBOARD BINDINGS
+        self.window.bind("<Left>", self.true_key_pressed)
+        self.window.bind("<Right>", self.false_key_pressed)
+        self.window.bind("t", self.true_key_pressed)
+        self.window.bind("T", self.true_key_pressed)
+        self.window.bind("f", self.false_key_pressed)
+        self.window.bind("F", self.false_key_pressed)
+
         self.get_next_question()
 
     def get_next_question(self) -> None:
@@ -127,6 +135,15 @@ class QuizInterface:
 
     def false_pressed(self) -> None:
         self.give_feedback(self.quiz.check_answer("False"))
+
+    def true_key_pressed(self, event) -> None:
+        # Only accept the input if the button isn't disabled from a previous click
+        if self.true_button.cget("state") == "normal":
+            self.true_pressed()
+
+    def false_key_pressed(self, event) -> None:
+        if self.false_button.cget("state") == "normal":
+            self.false_pressed()
 
     def give_feedback(self, is_right: bool) -> None:
         # Disable buttons to prevent double-clicking

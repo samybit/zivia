@@ -2,11 +2,13 @@ import tkinter as tk
 from quiz_brain import QuizBrain
 from pathlib import Path
 
-THEME_COLOR = "#B6BAB3"
-QUESTION_COLOR = "#121015"
-SCORE_COLOR = "#D71134"
-CANVAS_COLOR = "#A8B082"
-
+# Color palettes
+THEME_COLOR = "#1E1E2E"  # Deep navy/charcoal
+CANVAS_COLOR = "#2A2B3C"  # Slightly lighter slate for the question card
+QUESTION_COLOR = "#CDD6F4"  # Soft white for high readability
+SCORE_COLOR = "#F38BA8"  # Pastel red/pink for a modern pop
+RIGHT_ANSWER_COLOR = "#2E8B57"  # Soft green
+WRONG_ANSWER_COLOR = "#B22222"  # Soft red
 
 class QuizInterface:
     def __init__(self, quiz_brain: QuizBrain):
@@ -151,7 +153,8 @@ class QuizInterface:
         self.false_button.config(state="disabled")
 
         if is_right:
-            self.canvas.config(bg="#00FF00")
+            self.canvas.config(bg=RIGHT_ANSWER_COLOR)
         else:
-            self.canvas.config(bg="#FF0000")
+            self.canvas.config(bg=WRONG_ANSWER_COLOR)
+
         self.window.after(500, self.get_next_question)

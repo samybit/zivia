@@ -10,6 +10,7 @@ SCORE_COLOR = "#F38BA8"  # Pastel red/pink for a modern pop
 RIGHT_ANSWER_COLOR = "#2E8B57"  # Soft green
 WRONG_ANSWER_COLOR = "#B22222"  # Soft red
 
+
 class QuizInterface:
     def __init__(self, quiz_brain: QuizBrain):
         self.quiz = quiz_brain
@@ -21,7 +22,11 @@ class QuizInterface:
 
         # Window icon
         ICON_PATH = Path(__file__).parent / "images/logo.ico"
-        self.window.iconbitmap(ICON_PATH)
+        try:
+            self.window.iconbitmap(ICON_PATH)
+        except tk.TclError:
+            # .ico format isn't supported by iconbitmap on Linux/Mac
+            pass
 
         # 1. MAKE WINDOW RESPONSIVE
         # Give weight to the grid so items stay centered when the window expands
